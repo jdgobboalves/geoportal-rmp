@@ -390,3 +390,24 @@ select:focus, .campo:focus { outline: 2px solid color-mix(in srgb, var(--destaqu
 #pagina-info .pessoa.autor b { font-size: .95rem; }
 #pagina-info .tab-fontes { font-size: .84rem; }
 @media (max-width: 820px) { #pagina-info .faixa-lead { font-size: 1rem !important; } }
+
+/* ================= Referências ================= */
+.ref-barra { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 18px; }
+.ref-barra .campo { flex: 1 1 260px; max-width: 420px; }
+.ref-filtro { display: inline-flex; border: 1px solid var(--borda); border-radius: 999px; overflow: hidden; background: #fff; }
+.ref-filtro button { border: 0; background: none; padding: 7px 14px; font: inherit; font-size: .85rem; color: var(--suave); cursor: pointer; }
+.ref-filtro button + button { border-left: 1px solid var(--borda); }
+.ref-filtro button.ativo { background: var(--destaque); color: #fff; }
+.ref-total { font-size: .85rem; color: var(--suave); }
+.ref-grupo h3 { display: flex; align-items: center; gap: 8px; }
+.ref-n { font-size: .72rem; font-weight: 500; background: var(--bg); color: var(--suave); border-radius: 999px; padding: 1px 8px; }
+.ref-lista { list-style: none; margin: 0; padding: 0; }
+.ref-lista li { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; border-top: 1px solid var(--borda); }
+.ref-lista li:first-child { border-top: 0; padding-top: 2px; }
+.ref-lista p { margin: 0; font-size: .88rem; line-height: 1.55; overflow-wrap: anywhere; }
+.ref-lista a { color: var(--destaque); white-space: nowrap; font-size: .8rem; font-weight: 500; text-decoration: none; }
+.ref-lista a:hover { text-decoration: underline; }
+.ref-tag { flex: 0 0 auto; font-size: .66rem; font-weight: 700; letter-spacing: .04em; border-radius: 4px; padding: 2px 6px; margin-top: 3px; }
+.ref-aup { background: #e3f0f4; color: #2f7287; }
+.ref-rmp { background: #e6f3ec; color: #2f7d5c; }
+#pagina-referencias .conteudo { padding-top: 28px; }

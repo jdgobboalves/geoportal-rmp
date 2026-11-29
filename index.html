@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <link rel="stylesheet" href="css/style.css?v=20">
+  <link rel="stylesheet" href="css/style.css?v=21">
 </head>
 <body>
   <!-- ================= Barra superior ================= -->
@@ -28,6 +28,7 @@
       <button class="nav-item ativo" data-aba="camadas">Camadas</button>
       <button class="nav-item" data-aba="download">Download</button>
       <button class="nav-item" data-aba="monte">Monte seu mapa</button>
+      <button class="nav-item" data-aba="referencias">Referências</button>
       <button class="nav-item" data-aba="info">Mais informações</button>
     </nav>
     <button id="btn-link" class="pilula" title="Copiar o link desta vista do mapa">
@@ -261,6 +262,29 @@
       </div>
     </section>
 
+    <!-- ================= Página REFERÊNCIAS ================= -->
+    <section id="pagina-referencias" class="pagina" hidden>
+      <div class="faixa faixa-curta">
+        <div class="faixa-txt">
+          <h2>Referências bibliográficas</h2>
+          <p>Artigos, trabalhos em eventos, teses, dissertações e legislação sobre a Aglomeração Urbana de Piracicaba (AUP, 2012) e a Região Metropolitana de Piracicaba (RMP, 2021).</p>
+        </div>
+      </div>
+      <div class="conteudo">
+        <div class="ref-barra">
+          <input type="search" id="ref-busca" class="campo" placeholder="Buscar por autor, título, ano…" aria-label="Buscar nas referências">
+          <div id="ref-filtro" class="ref-filtro" role="group" aria-label="Filtrar por recorte">
+            <button class="ativo" data-recorte="">Todas</button>
+            <button data-recorte="AUP">AUP</button>
+            <button data-recorte="RMP">RMP</button>
+          </div>
+          <span class="ref-total"><b id="ref-total">0</b> referências</span>
+        </div>
+        <div id="lista-referencias"></div>
+        <p class="nota">Conhece um trabalho sobre a AUP ou a RMP que não está na lista? Envie a referência para <a href="mailto:jdgobboalves@gmail.com">jdgobboalves@gmail.com</a>.</p>
+      </div>
+    </section>
+
     <!-- ================= Página MAIS INFORMAÇÕES ================= -->
     <section id="pagina-info" class="pagina" hidden>
       <div class="faixa">
@@ -343,7 +367,8 @@
   <!-- aumente o ?v= ao alterar os arquivos, para o navegador não usar a versão em cache -->
   <script src="js/config.js?v=15"></script>
   <script src="js/app.js?v=15"></script>
-  <script src="js/interface.js?v=15"></script>
+  <script src="js/interface.js?v=16"></script>
+  <script src="js/referencias.js?v=16"></script>
   <script src="js/monte-mapa.js?v=15"></script>
 </body>
 </html>

@@ -12,7 +12,7 @@
   };
 
   // ---------- Abas ----------
-  const ABAS = ["camadas", "download", "monte", "info"];
+  const ABAS = ["camadas", "download", "monte", "referencias", "info"];
   function abrirAba(aba) {
     if (!ABAS.includes(aba)) aba = "camadas";
     document.querySelectorAll(".nav-item").forEach(b => {
@@ -21,6 +21,7 @@
     });
     $("pagina-download").hidden = aba !== "download";
     $("pagina-info").hidden = aba !== "info";
+    $("pagina-referencias").hidden = aba !== "referencias";
     $("painel-camadas").hidden = aba !== "camadas";
     $("painel-monte").hidden = aba !== "monte";
     $("painel-mun").hidden = aba === "monte";   // deixa o mapa livre para enquadrar a imagem
