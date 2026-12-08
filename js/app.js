@@ -527,6 +527,7 @@
         <tr><td>Média moradores</td><td>${fmt(p.media_morad, 2)}</td></tr>
         <tr><td>Densidade (hab./km²)</td><td>${fmt(p.dens_demog, 1)}</td></tr>
         <tr><td>Área (km²)</td><td>${fmt(p.area_km2, 3)}</td></tr>
+        ${!["pop_total", "dom_ocup", "media_morad", "dens_demog"].includes(estado.variavel) ? `<tr><td>${CONFIG.variaveis[estado.variavel].nome}</td><td>${p[estado.variavel] == null ? "sem dado" : fmt(p[estado.variavel], CONFIG.variaveis[estado.variavel].casas) + " " + CONFIG.variaveis[estado.variavel].unidade}</td></tr>` : ""}
         ${p.ts_2025 != null ? `<tr><td>TS média do setor 2025</td><td>${fmt(p.ts_2025, 1)} °C</td></tr>
         <tr><td>ΔTS do setor 2025</td><td>${p.dts_2025 > 0 ? "+" : ""}${fmt(p.dts_2025, 1)} °C</td></tr>` : ""}</table>`);
     }
@@ -553,6 +554,7 @@
       if (t) extras.push(`<tr><td>Mudança</td><td><span class="pt" style="background:${t.cor}"></span>${t.nome}</td></tr>`);
     }
     if (extras.length) linhas.push(`<table>${extras.join("")}</table>`);
+    (GEO.consultaExtra || []).forEach(fn => { const h = fn(latlng); if (h) linhas.push(h); });
     if (!linhas.length) return;
     linhas.push(`<small class="coord">${latlng.lat.toFixed(5)}, ${latlng.lng.toFixed(5)}</small>`);
     L.popup({ maxWidth: 300 }).setLatLng(latlng).setContent(`<div class="popup">${linhas.join("")}</div>`).openOn(mapa);
@@ -597,6 +599,7 @@
   }
   function selecionarMunicipio(cd) {
     estado.municipio = cd; $("sel-mun").value = cd; infoMunicipio(); redesenhar();
+    document.dispatchEvent(new CustomEvent("municipio", { detail: cd }));
     mapa.invalidateSize();
     if (cd) camadaMun.eachLayer(l => { if (l.feature.properties.CD_MUN === cd) mapa.fitBounds(l.getBounds(), folga()); });
     else mapa.fitBounds(camadaMun.getBounds(), folga());
@@ -662,7 +665,9 @@
 
       // Controles do Censo
       const selVar = $("sel-var");
-      selVar.innerHTML = Object.entries(CONFIG.variaveis).map(([k, v]) => `<option value="${k}">${v.nome}</option>`).join("");
+      const gruposVar = {};
+      Object.entries(CONFIG.variaveis).forEach(([k, v]) => (gruposVar[v.grupo || "População e domicílios"] = gruposVar[v.grupo || "População e domicílios"] || []).push(`<option value="${k}">${v.nome}</option>`));
+      selVar.innerHTML = Object.entries(gruposVar).map(([g, o]) => `<optgroup label="${g}">${o.join("")}</optgroup>`).join("");
       selVar.onchange = e => { estado.variavel = e.target.value; redesenhar(); };
       $("sel-classe").onchange = e => { estado.classe = e.target.value; redesenhar(); };
       $("rng-opac").oninput = e => {
@@ -764,7 +769,7 @@
     }
     if (on(camadaMun)) lst.push({ id: "mun", titulo: "Limites", fonte: "IBGE – Malha Municipal 2024",
       itens: [{ linha: "#1f2933", larg: 1.4, rotulo: "Limite municipal" }].concat(estado.municipio ? [{ linha: "#d1495b", larg: 3, rotulo: nomeMun }] : []) });
-    return lst;
+    return (GEO.camadasExtra ? GEO.camadasExtra() : []).concat(lst);
   }
   const fundoAtivo = () => Object.values(fundos).find(l => mapa.hasLayer(l));
   window.GEO = { mapa, camadasAtivas, fundoAtivo, estado, rotulos: () => rotulos };

@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <link rel="stylesheet" href="css/style.css?v=21">
+  <link rel="stylesheet" href="css/style.css?v=22">
 </head>
 <body>
   <!-- ================= Barra superior ================= -->
@@ -188,6 +188,35 @@
             </details>
           </div>
         </details>
+
+        <!-- Tema 5 · Sociedade -->
+        <details class="tema" style="--cor-tema:#8e5ea2">
+          <summary>
+            <span class="tema-ico"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+            <span class="tema-tit"><b>Sociedade</b><small>Vulnerabilidade social e favelas</small></span>
+          </summary>
+          <div class="tema-corpo" id="corpo-sociedade">
+            <p class="nota" style="margin-top:0">Indicadores do Censo 2022 por setor (idade, cor ou raça, alfabetização, renda e saneamento) estão em <b>Demografia</b>, no seletor de variável.</p>
+          </div>
+        </details>
+
+        <!-- Tema 6 · Áreas protegidas e riscos -->
+        <details class="tema" style="--cor-tema:#c0504d">
+          <summary>
+            <span class="tema-ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z M12 8v5 M12 16v.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="tema-tit"><b>Áreas Protegidas e Riscos</b><small>UCs, risco geológico, contaminação, queimadas</small></span>
+          </summary>
+          <div class="tema-corpo" id="corpo-riscos"></div>
+        </details>
+
+        <!-- Tema 7 · Solos, geologia e recursos -->
+        <details class="tema" style="--cor-tema:#8d6e63">
+          <summary>
+            <span class="tema-ico"><svg viewBox="0 0 24 24"><path d="M3 8h18M3 13h18M3 18h18M7 8l2 5M15 13l-2 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <span class="tema-tit"><b>Solos, Geologia e Recursos</b><small>Solos, geologia, água e mineração</small></span>
+          </summary>
+          <div class="tema-corpo" id="corpo-recursos"></div>
+        </details>
       </div>
 
       <!-- ---------- Aba MONTE SEU MAPA ---------- -->
@@ -240,6 +269,7 @@
         <details class="bloco perfil">
           <summary>Perfil do município</summary>
           <div id="info-mun" class="info-mun"></div>
+          <div id="info-mun-extra" class="info-mun"></div>
         </details>
       </div>
     </section>
@@ -342,6 +372,17 @@
               <tr><td>Meio Ambiente</td><td>Temperatura de superfície 2025</td><td>Landsat 8/9 C2 L2 (USGS/NASA) via Microsoft Planetary Computer</td><td>Domínio público</td></tr>
               <tr><td>Meio Ambiente</td><td>Relevo (MDE, curvas)</td><td>Copernicus DEM GLO-30 (ESA)</td><td>Uso livre com atribuição</td></tr>
               <tr><td>Meio Ambiente</td><td>Hidrografia</td><td>OpenStreetMap</td><td>ODbL – © colaboradores do OSM</td></tr>
+              <tr><td>Demografia</td><td>Idade, cor ou raça, alfabetização, rendimento e saneamento por setor</td><td>IBGE – Censo 2022, Agregados por setores censitários</td><td>Dado público</td></tr>
+              <tr><td>Sociedade</td><td>IPVS 2010 e IPRS 2018</td><td>Fundação Seade (via DataGEO – SEMIL-SP)</td><td>Dado público</td></tr>
+              <tr><td>Sociedade</td><td>Favelas e comunidades urbanas 2022</td><td>IBGE – Censo 2022 (malha de setores)</td><td>Dado público</td></tr>
+              <tr><td>Áreas Protegidas e Riscos</td><td>Unidades de conservação</td><td>MMA – CNUC (ago/2025)</td><td>Dado público</td></tr>
+              <tr><td>Áreas Protegidas e Riscos</td><td>Setores de risco geológico</td><td>Serviço Geológico do Brasil (SGB/CPRM)</td><td>Dado público</td></tr>
+              <tr><td>Áreas Protegidas e Riscos</td><td>Áreas contaminadas e reabilitadas</td><td>Cetesb (via DataGEO)</td><td>Dado público</td></tr>
+              <tr><td>Áreas Protegidas e Riscos</td><td>Focos de queimada 2015–2025</td><td>INPE – Programa Queimadas (via DataGEO)</td><td>Dado público</td></tr>
+              <tr><td>Solos, Geologia e Recursos</td><td>Mapa pedológico</td><td>Rossi (2017) – Instituto Florestal/SEMIL-SP</td><td>Dado público</td></tr>
+              <tr><td>Solos, Geologia e Recursos</td><td>Geologia e poços (SIAGAS)</td><td>Serviço Geológico do Brasil (SGB/CPRM)</td><td>Dado público</td></tr>
+              <tr><td>Solos, Geologia e Recursos</td><td>UGRHIs, sub-bacias e balanço hídrico</td><td>DAEE/SP Águas e SEMIL-SP/CRHi (via DataGEO)</td><td>Dado público</td></tr>
+              <tr><td>Solos, Geologia e Recursos</td><td>Processos minerários</td><td>ANM – SIGMINE</td><td>Dado público</td></tr>
             </tbody>
           </table>
         </article>
@@ -354,6 +395,11 @@
             <li><b>Economia:</b> PIB per capita calculado com a população do Censo 2022; valor adicionado por setor do último ano já publicado pelo IBGE; emprego e salário referem-se ao emprego formal (CEMPRE).</li>
             <li><b>Equipamentos urbanos:</b> escolas e creches vêm do Catálogo de Escolas do INEP (2023, sem as paralisadas); saúde vem do CNES (estabelecimentos ativos com coordenadas); universidades, praças e demais equipamentos vêm do OpenStreetMap e podem estar incompletos (universidades agrupadas por campus).</li>
             <li><b>Hidrografia e vias:</b> o OpenStreetMap é colaborativo e pode estar incompleto em áreas rurais.</li>
+            <li><b>Censo 2022 por setor:</b> percentuais calculados sobre os totais de cada setor; valores com sigilo do IBGE (“X”) foram tratados como zero, e setores sem denominador ficam sem dado. Os totais municipais somam os setores; o rendimento municipal é a média dos setores ponderada pelo número de responsáveis.</li>
+            <li><b>IPVS e IPRS:</b> são as edições mais recentes disponíveis em formato geográfico (IPVS 2010, com setores de 2010; IPRS 2018).</li>
+            <li><b>Unidades de conservação:</b> polígonos recortados ao limite da RMP; a área “na RMP” difere da área total da unidade.</li>
+            <li><b>Focos de queimada:</b> série do satélite de referência do INPE (AQUA, passagem da tarde), adequada para comparar anos; não representa toda a área queimada.</li>
+            <li><b>Processos minerários:</b> incluem requerimentos e autorizações de pesquisa, não só minas em operação.</li>
           </ul>
         </article>
       </div>
@@ -365,10 +411,11 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <!-- aumente o ?v= ao alterar os arquivos, para o navegador não usar a versão em cache -->
-  <script src="js/config.js?v=15"></script>
-  <script src="js/app.js?v=15"></script>
-  <script src="js/interface.js?v=16"></script>
+  <script src="js/config.js?v=16"></script>
+  <script src="js/app.js?v=16"></script>
+  <script src="js/vetores.js?v=1"></script>
+  <script src="js/interface.js?v=17"></script>
   <script src="js/referencias.js?v=16"></script>
-  <script src="js/monte-mapa.js?v=15"></script>
+  <script src="js/monte-mapa.js?v=16"></script>
 </body>
 </html>
