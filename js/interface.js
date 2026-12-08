@@ -26,6 +26,7 @@
     $("painel-monte").hidden = aba !== "monte";
     $("painel-mun").hidden = aba === "monte";   // deixa o mapa livre para enquadrar a imagem
     $("btn-painel").textContent = aba === "monte" ? "Monte seu mapa" : "Camadas";
+    $("painel-cab-tit").textContent = aba === "monte" ? "Monte seu mapa" : "Camadas";
     $("nav").classList.remove("aberto"); $("btn-menu").setAttribute("aria-expanded", "false");
     if (aba === "monte") document.dispatchEvent(new CustomEvent("aba-monte"));
     if (aba === "info") animaContadores();
@@ -51,6 +52,15 @@
     const ab = $("nav").classList.toggle("aberto"); $("btn-menu").setAttribute("aria-expanded", String(ab));
   };
   window.abrirAba = abrirAba;
+  // gaveta do celular: "Ver mapa" fecha; ▲/▼ alterna entre meia tela e tela cheia
+  function tamanhoGaveta(cheia) {
+    $("painel").classList.toggle("cheio", cheia);
+    $("btn-painel-max").textContent = cheia ? "▼" : "▲";
+    $("btn-painel-max").title = cheia ? "Reduzir" : "Expandir";
+    $("btn-painel-max").setAttribute("aria-label", cheia ? "Reduzir painel" : "Expandir painel");
+  }
+  $("btn-painel-fechar").onclick = () => { $("painel").classList.remove("aberto"); tamanhoGaveta(false); };
+  $("btn-painel-max").onclick = () => tamanhoGaveta(!$("painel").classList.contains("cheio"));
 
   $("btn-link").onclick = async () => {
     try { await navigator.clipboard.writeText(location.href); avisoRapido("Link da vista atual copiado"); }

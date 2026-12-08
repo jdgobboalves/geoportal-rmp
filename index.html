@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <link rel="stylesheet" href="css/style.css?v=22">
+  <link rel="stylesheet" href="css/style.css?v=23">
 </head>
 <body>
   <!-- ================= Barra superior ================= -->
@@ -40,6 +40,13 @@
   <main class="layout">
     <!-- ================= Painel lateral ================= -->
     <aside id="painel" class="painel">
+      <!-- cabeçalho da gaveta (só no celular) -->
+      <div class="painel-cab">
+        <span class="painel-alca" aria-hidden="true"></span>
+        <b id="painel-cab-tit">Camadas</b>
+        <button id="btn-painel-max" class="painel-btn" aria-label="Expandir painel" title="Expandir">▲</button>
+        <button id="btn-painel-fechar" class="painel-btn ver-mapa">Ver mapa</button>
+      </div>
 
       <!-- ---------- Aba CAMADAS ---------- -->
       <div id="painel-camadas" class="painel-aba">
@@ -414,7 +421,7 @@
   <script src="js/config.js?v=16"></script>
   <script src="js/app.js?v=16"></script>
   <script src="js/vetores.js?v=1"></script>
-  <script src="js/interface.js?v=17"></script>
+  <script src="js/interface.js?v=18"></script>
   <script src="js/referencias.js?v=16"></script>
   <script src="js/monte-mapa.js?v=16"></script>
 </body>
